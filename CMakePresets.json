@@ -1,0 +1,52 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {"major": 3, "minor": 20, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "linux-debug",
+      "displayName": "Linux GCC/Clang Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "PVS_BUILD_TESTS": "ON",
+        "PVS_BUILD_EXAMPLES": "ON",
+        "PVS_WINDOWS_SYNTAX_CHECK": "ON"
+      }
+    },
+    {
+      "name": "linux-release",
+      "displayName": "Linux GCC/Clang Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PVS_BUILD_TESTS": "ON",
+        "PVS_BUILD_EXAMPLES": "ON"
+      }
+    },
+    {
+      "name": "windows-msvc",
+      "displayName": "Windows MSVC",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-msvc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "PVS_BUILD_TESTS": "ON",
+        "PVS_BUILD_EXAMPLES": "ON",
+        "PVS_WINDOWS_SYNTAX_CHECK": "OFF"
+      },
+      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows"}
+    }
+  ],
+  "buildPresets": [
+    {"name": "linux-debug", "configurePreset": "linux-debug"},
+    {"name": "linux-release", "configurePreset": "linux-release"},
+    {"name": "windows-msvc", "configurePreset": "windows-msvc"}
+  ],
+  "testPresets": [
+    {"name": "linux-debug", "configurePreset": "linux-debug", "output": {"outputOnFailure": true}},
+    {"name": "linux-release", "configurePreset": "linux-release", "output": {"outputOnFailure": true}},
+    {"name": "windows-msvc", "configurePreset": "windows-msvc", "output": {"outputOnFailure": true}}
+  ]
+}
