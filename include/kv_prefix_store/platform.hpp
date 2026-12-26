@@ -1,7 +1,9 @@
 // Cross-platform OS primitives. No POSIX or Windows headers in the public API.
 #pragma once
 
+#include <compare>
 #include <cstdint>
+#include <cstdio>
 #include <filesystem>
 #include <string>
 #include <string_view>
@@ -50,8 +52,30 @@ private:
     std::string path_;
 };
 
-// Stable identity of a file's underlying inode / file id; 0 when absent.
-std::uint64_t file_identity(const std::filesystem::path& p) noexcept;
+// Lossless portable file identity (no 64-bit truncation):
+//   POSIX:    a = st_dev, b = st_ino, c = 0
+//   Windows:  a = VolumeSerialNumber, (b,c) = 128-bit FILE_ID_INFO.FileId
+// All three words are zero when the file is absent.
+struct FileIdentity {
+    std::uint64_t a = 0;
+    std::uint64_t b = 0;
+    std::uint64_t c = 0;
+
+    constexpr bool valid() const noexcept { return a != 0 || b != 0 || c != 0; }
+    constexpr auto operator<=>(const FileIdentity&) const noexcept = default;
+
+    std::string hex() const {
+        char buf[49] = {};
+        std::snprintf(buf, sizeof buf, "%016llx%016llx%016llx",
+                      static_cast<unsigned long long>(a),
+                      static_cast<unsigned long long>(b),
+                      static_cast<unsigned long long>(c));
+        return std::string(buf, 48);
+    }
+};
+
+// Stable identity of a file's underlying inode / file id; invalid when absent.
+FileIdentity file_identity(const std::filesystem::path& p) noexcept;
 std::uint32_t current_pid() noexcept;
 
 // Atomically replace dst with tmp. On POSIX this is rename(); on Windows it is

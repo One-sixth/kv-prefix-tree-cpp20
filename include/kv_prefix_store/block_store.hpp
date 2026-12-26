@@ -215,15 +215,15 @@ struct SharedCatalogDb {
     std::mutex mu;
     Ledger<TokenT> db;
     std::filesystem::path root;
-    std::uint64_t identity = 0;
+    FileIdentity identity{};
     StorePaths paths;
 
     // CONTRACT: call only from the single admit thread.
     Ledger<TokenT>& connection(const std::filesystem::path& want_root, std::string& err,
                                const StorePaths& want_paths = {}) {
         std::lock_guard<std::mutex> lk(mu);
-        const std::uint64_t id = file_identity(want_root / want_paths.db_name);
-        if (!id) { err = "index.db missing"; return db; }
+        const FileIdentity id = file_identity(want_root / want_paths.db_name);
+        if (!id.valid()) { err = "index.db missing"; return db; }
         if (db.is_open() && root == want_root && identity == id && paths.db_name == want_paths.db_name)
             return db;
         Ledger<TokenT> fresh;
@@ -247,10 +247,10 @@ inline SharedCatalogDb<TokenT>& shared_catalog_db() {
 template <Token TokenT>
 inline bool reopen_if_changed(Ledger<TokenT>& index,
                               const std::filesystem::path& root,
-                              std::uint64_t& remembered_id, std::string& err,
+                              FileIdentity& remembered_id, std::string& err,
                               const StorePaths& paths = {}) {
-    const std::uint64_t want = file_identity(root / paths.db_name);
-    if (!want) { err = "index.db missing"; return false; }
+    const FileIdentity want = file_identity(root / paths.db_name);
+    if (!want.valid()) { err = "index.db missing"; return false; }
     if (index.is_open() && remembered_id == want) return true;
     Ledger<TokenT> fresh;
     if (!fresh.open(root, err, paths)) return false;
@@ -590,7 +590,7 @@ public:
             return false;
         }
         const std::string key = u8_path(root) + "|" + opts_.paths.ckpt_dir + "|" +
-                                std::to_string(shared_catalog_db<TokenT>().identity) + "|" + stamp;
+                                shared_catalog_db<TokenT>().identity.hex() + "|" + stamp;
         auto& cache = catalog_cache();
         {
             std::lock_guard<std::mutex> lk(cache.mu);
