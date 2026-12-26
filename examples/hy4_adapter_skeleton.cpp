@@ -102,7 +102,7 @@ struct LegacyPayloadPolicy {
 
 struct BoundarySave {
     pvs::Store<LegacyPayloadPolicy>* store = nullptr;
-    pvs::FileIdentity* db_identity = nullptr;
+    std::uint64_t* db_identity = nullptr;
     template <class Job>
     bool operator()(const Job& job, std::string& out_rid, std::string& e) const {
         pvs::Ledger<std::int32_t> writer;
@@ -160,7 +160,7 @@ int main() {
 
     // AsyncBoundaryWriter: SaveFn owns its own Ledger connection and calls
     // reopen_if_changed to self-heal after an external cache clear.
-    pvs::FileIdentity db_identity = pvs::file_identity(root / "index.db");
+    std::uint64_t db_identity = pvs::file_identity(root / "index.db");
     pvs::AsyncBoundaryWriter<BoundarySave, std::int32_t, Annex, LegacyGeometry>
         saver(BoundarySave{&store, &db_identity});
     pvs::Blobs blobs;

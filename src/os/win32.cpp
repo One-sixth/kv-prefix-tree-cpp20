@@ -57,6 +57,17 @@ std::u8string wide_to_u8(const std::wstring& w) {
     return std::u8string(reinterpret_cast<const char8_t*>(s.data()), s.size());
 }
 
+std::uint64_t mix160(const unsigned char* p, std::size_t n) {
+    // FNV-1a folds VolumeSerialNumber + 128-bit FILE_ID_INFO.FileId into the
+    // legacy 64-bit identity; see platform.hpp for collision mitigation.
+    std::uint64_t h = 0xcbf29ce484222325ULL;
+    for (std::size_t i = 0; i < n; ++i) {
+        h ^= p[i];
+        h *= 0x100000001b3ULL;
+    }
+    return h;
+}
+
 std::filesystem::path lock_path(const std::filesystem::path& root,
                                 const std::string& suffix) {
     const auto abs = absolute_root(root);
@@ -144,20 +155,21 @@ void DirLock::release() noexcept {
 
 bool DirLock::held() const noexcept { return handle_ != nullptr; }
 
-FileIdentity file_identity(const std::filesystem::path& p) noexcept {
+std::uint64_t file_identity(const std::filesystem::path& p) noexcept {
     HANDLE h = ::CreateFileW(to_wide(p).c_str(), 0,
                              FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
                              nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (h == INVALID_HANDLE_VALUE) return {};
+    if (h == INVALID_HANDLE_VALUE) return 0;
     FILE_ID_INFO info = {};
     const BOOL ok = ::GetFileInformationByHandleEx(h, FileIdInfo, &info, sizeof(info));
     ::CloseHandle(h);
-    if (!ok) return {};
-    FileIdentity id;
-    id.a = static_cast<std::uint64_t>(info.VolumeSerialNumber);
-    std::memcpy(&id.b, info.FileId.Identifier, 8);
-    std::memcpy(&id.c, info.FileId.Identifier + 8, 8);
-    return id;
+    if (!ok) return 0;
+    unsigned char buf[24];
+    for (int i = 0; i < 8; ++i)
+        buf[i] = static_cast<unsigned char>(info.VolumeSerialNumber >> (8 * i));
+    std::memcpy(buf + 8, info.FileId.Identifier, 16);
+    const std::uint64_t id = mix160(buf, sizeof(buf));
+    return id ? id : 1;
 }
 
 std::uint32_t current_pid() noexcept {

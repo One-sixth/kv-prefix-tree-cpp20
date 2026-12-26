@@ -79,13 +79,13 @@ void DirLock::release() noexcept {
 
 bool DirLock::held() const noexcept { return fd_ >= 0; }
 
-FileIdentity file_identity(const std::filesystem::path& p) noexcept {
+std::uint64_t file_identity(const std::filesystem::path& p) noexcept {
     struct stat st;
-    if (::stat(u8_path(p).c_str(), &st) != 0) return {};
-    FileIdentity id;
-    id.a = static_cast<std::uint64_t>(static_cast<unsigned long long>(st.st_dev));
-    id.b = static_cast<std::uint64_t>(static_cast<unsigned long long>(st.st_ino));
-    return id;
+    if (::stat(u8_path(p).c_str(), &st) != 0) return 0;
+    // Legacy 64-bit (dev,ino) mapping; see platform.hpp for the collision
+    // mitigation rationale (catalog stamp + db file_identity composite key).
+    return (static_cast<std::uint64_t>(static_cast<unsigned long long>(st.st_dev)) << 32) |
+           static_cast<std::uint64_t>(static_cast<unsigned long long>(st.st_ino) & 0xffffffffULL);
 }
 
 std::uint32_t current_pid() noexcept { return static_cast<std::uint32_t>(::getpid()); }
