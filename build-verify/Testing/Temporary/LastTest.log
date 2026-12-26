@@ -1,0 +1,147 @@
+Start testing: Dec 27 04:41 CST
+----------------------------------------------------------
+1/9 Testing: test_ledger
+1/9 Test: test_ledger
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_ledger"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_ledger" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_ledger: PASS
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"test_ledger" end time: Dec 27 04:41 CST
+"test_ledger" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/9 Testing: test_store
+2/9 Test: test_store
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_store"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_store" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_store: PASS
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"test_store" end time: Dec 27 04:41 CST
+"test_store" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: test_selfheal
+3/9 Test: test_selfheal
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_selfheal"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_selfheal" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_selfheal: PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_selfheal" end time: Dec 27 04:41 CST
+"test_selfheal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/9 Testing: test_admit
+4/9 Test: test_admit
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_admit"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_admit" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_admit: PASS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_admit" end time: Dec 27 04:41 CST
+"test_admit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/9 Testing: test_platform
+5/9 Test: test_platform
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_platform"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_platform" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_platform: PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_platform" end time: Dec 27 04:41 CST
+"test_platform" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/9 Testing: test_portability
+6/9 Test: test_portability
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_portability"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_portability" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_portability: PASS
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_portability" end time: Dec 27 04:41 CST
+"test_portability" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/9 Testing: test_codec
+7/9 Test: test_codec
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_codec"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_codec" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_codec: PASS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_codec" end time: Dec 27 04:41 CST
+"test_codec" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/9 Testing: test_golden
+8/9 Test: test_golden
+Command: "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify/test_golden"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"test_golden" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+test_golden: PASS
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"test_golden" end time: Dec 27 04:41 CST
+"test_golden" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/9 Testing: win32_syntax_check
+9/9 Test: win32_syntax_check
+Command: "/usr/bin/cmake" "--build" "/mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify" "--target" "pvs_win32_syntax"
+Directory: /mnt/data_ssd/LLM/kv-prefix-tree-cpp20/build-verify
+"win32_syntax_check" start time: Dec 27 04:41 CST
+Output:
+----------------------------------------------------------
+ninja: no work to do.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"win32_syntax_check" end time: Dec 27 04:41 CST
+"win32_syntax_check" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 27 04:41 CST

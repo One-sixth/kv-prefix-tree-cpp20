@@ -1,0 +1,24 @@
+# ninja log v6
+4	31	1798317693927650587	CMakeFiles/kv_prefix_store.dir/src/os/win32.cpp.o	fb69f9f5e8c75481
+3	1546	1798317693926650603	CMakeFiles/kv_prefix_store.dir/src/os/posix.cpp.o	efb522132b86d0b0
+5	2022	1798317693928650570	CMakeFiles/kv_prefix_store.dir/src/hash_xxh3.cpp.o	eaec2c0375a63e22
+31	2711	1798317693955916399	CMakeFiles/test_admit.dir/tests/test_admit.cpp.o	cba9a64737b19483
+5	3551	1798317693930056265	CMakeFiles/kv_prefix_store.dir/src/ledger.cpp.o	6df1796219ea83ff
+6	4351	1798317693931032406	CMakeFiles/test_ledger.dir/tests/test_ledger.cpp.o	34c3b6f1d28f86b7
+2711	5286	1798317696634606561	CMakeFiles/test_codec.dir/tests/test_codec.cpp.o	ad0b0db9fff005ee
+7	5392	1798317693931921266	CMakeFiles/test_selfheal.dir/tests/test_selfheal.cpp.o	3f6b083e7203e04e
+2022	5432	1798317695945617766	CMakeFiles/test_portability.dir/tests/test_portability.cpp.o	97d69acb27cab869
+4351	5804	1798317698274579888	CMakeFiles/pvs_win32_syntax.dir/src/os/win32.cpp.o	cac2b7c6419f3f21
+7	7553	1798317693931519914	CMakeFiles/test_store.dir/tests/test_store.cpp.o	5beef2bcb625b762
+3551	7619	1798317697474592899	CMakeFiles/test_golden.dir/tests/test_golden.cpp.o	1fcf33489df9147e
+1547	7629	1798317695470625492	CMakeFiles/test_platform.dir/tests/test_platform.cpp.o	a012fd8e8473a162
+6	8566	1798317693930634866	CMakeFiles/pvs_sqlite3.dir/third_party/sqlite/sqlite3.c.o	586ab0c792b68359
+8566	8620	1798317702489511337	libkv_prefix_store.a	3a6c06f833b98aa2
+8623	8868	1798317702547854054	test_portability	3524bfcc98dc8de2
+8622	8869	1798317702545510426	test_selfheal	750e8e4c4ff5e7d3
+8620	8874	1798317702543510458	test_ledger	f32c11848e78f458
+8622	8874	1798317702546830583	test_admit	e451495c76305d41
+8624	8882	1798317702548443206	test_codec	a3a31d6bf1178df4
+8624	8882	1798317702548707594	test_golden	4a64bd8c0cbbd6f9
+8623	8935	1798317702547570282	test_platform	81714ac2ee501f83
+8621	8940	1798317702544510442	test_store	5cd7b76bd2c1ff4a

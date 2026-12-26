@@ -1,0 +1,10 @@
+test_ledger 1 0.0340578
+test_store 1 0.0480921
+test_selfheal 1 0.0135681
+test_admit 1 0.00389695
+test_platform 1 0.00862215
+test_portability 1 0.0144118
+test_codec 1 0.00389359
+test_golden 1 0.00390452
+win32_syntax_check 1 0.0294746
+---
