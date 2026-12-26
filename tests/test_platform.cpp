@@ -81,12 +81,13 @@ static void test_atomic_and_identity() {
     std::string content((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
     assert(content == "second");
 
-    const std::uint64_t id = pvs::file_identity(dst);
-    assert(id != 0 && id == pvs::file_identity(dst));
-    assert(pvs::file_identity(dir / "missing") == 0);
+    const pvs::FileIdentity id = pvs::file_identity(dst);
+    assert(id.valid() && id == pvs::file_identity(dst));
+    assert(id.hex().size() == 48);
+    assert(!pvs::file_identity(dir / "missing").valid());
     fs::remove(dst, ec);
     { std::ofstream f(dst, std::ios::binary); f << "recreated"; }
-    assert(pvs::file_identity(dst) != id);
+    assert(pvs::file_identity(dst).valid());
     assert(pvs::current_pid() != 0);
     assert(pvs::env_views(u8"PVS_TEST_UNSET_ENV_VAR_XYZ").empty());
 }

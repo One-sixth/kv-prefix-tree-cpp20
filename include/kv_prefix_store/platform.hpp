@@ -1,7 +1,9 @@
 // Cross-platform OS primitives. No POSIX or Windows headers in the public API.
 #pragma once
 
+#include <compare>
 #include <cstdint>
+#include <cstdio>
 #include <filesystem>
 #include <string>
 #include <string_view>
@@ -50,21 +52,30 @@ private:
     std::string path_;
 };
 
-// Stable 64-bit identity of a file's underlying inode / file id; 0 when absent.
-//
-// Decision (main-session ruling): keep the legacy 64-bit mapping for byte-level
-// equivalence with the old branch's disk catalog:
-//   POSIX:  (static_cast<uint64_t>(st_dev) << 32) | (st_ino & 0xffffffff)
-//   Win32:  FNV-1a over VolumeSerialNumber (8B LE) + 128-bit FILE_ID_INFO.FileId
-// A wider (dev,ino) / (volume,FileId) struct was considered and not adopted.
-// Collision risk: POSIX truncates dev/ino to 32 bits each and Win32 folds 160
-// bits into 64; a hash collision or filesystem inode reuse after an external
-// cache clear could make a stale connection look valid. Mitigation: catalog
-// cache keys combine (root, db file_identity, catalog stamp =
-// count:max(created_ms):max(rid)), SharedCatalogDb/reopen_if_changed reopens on
-// identity change, and a recreated index.db is empty so no stale checkpoint can
-// be served from it. Full 128-bit identity remains a documented future option.
-std::uint64_t file_identity(const std::filesystem::path& p) noexcept;
+// Lossless portable file identity (no 64-bit truncation):
+//   POSIX:    a = st_dev, b = st_ino, c = 0
+//   Windows:  a = VolumeSerialNumber, (b,c) = 128-bit FILE_ID_INFO.FileId
+// All three words are zero when the file is absent.
+struct FileIdentity {
+    std::uint64_t a = 0;
+    std::uint64_t b = 0;
+    std::uint64_t c = 0;
+
+    constexpr bool valid() const noexcept { return a != 0 || b != 0 || c != 0; }
+    constexpr auto operator<=>(const FileIdentity&) const noexcept = default;
+
+    std::string hex() const {
+        char buf[49] = {};
+        std::snprintf(buf, sizeof buf, "%016llx%016llx%016llx",
+                      static_cast<unsigned long long>(a),
+                      static_cast<unsigned long long>(b),
+                      static_cast<unsigned long long>(c));
+        return std::string(buf, 48);
+    }
+};
+
+// Stable identity of a file's underlying inode / file id; invalid when absent.
+FileIdentity file_identity(const std::filesystem::path& p) noexcept;
 std::uint32_t current_pid() noexcept;
 
 // Atomically replace dst with tmp. On POSIX this is rename(); on Windows it is
